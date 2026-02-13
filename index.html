@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>UP Experience Natal | Viva o RN de Verdade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --turquesa:#0074a2;
+  --azul-marinho:#083B6E;
+  --azul-profundo:#0F4C8A;
+  --branco:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(180deg,#5EC4E8 0%, #0F4C8A 100%);
+color:#fff;
+overflow-x:hidden;
+}
+
+/* ================= HEADER PREMIUM ================= */
+
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.4s;
+z-index:1000;
+}
+
+header.scrolled{
+background:rgba(8,59,110,.85);
+backdrop-filter:blur(15px);
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.logo img{
+height:90px;
+transition:.4s;
+}
+
+header.scrolled .logo img{
+height:60px;
+}
+
+.logo img:hover{
+transform:scale(1.05);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-weight:600;
+position:relative;
+}
+
+nav a:after{
+content:"";
+position:absolute;
+width:0;
+height:2px;
+background:var(--turquesa);
+left:0;
+bottom:-5px;
+transition:.3s;
+}
+
+nav a:hover:after{
+width:100%;
+}
+
+.menu-toggle{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 20px;
+position:relative;
+}
+
+.hero h1{
+font-size:52px;
+max-width:900px;
+line-height:1.2;
+animation:fadeUp 1.2s ease;
+}
+
+.hero span{
+color:var(--turquesa);
+}
+
+.hero p{
+margin-top:25px;
+font-size:18px;
+max-width:700px;
+opacity:.95;
+animation:fadeUp 1.6s ease;
+}
+
+.btn{
+margin-top:40px;
+padding:16px 40px;
+border-radius:50px;
+font-weight:700;
+text-decoration:none;
+background:var(--turquesa);
+color:#fff;
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+/* ================= ONDAS ANIMADAS ================= */
+
+.waves{
+position:absolute;
+bottom:0;
+width:100%;
+overflow:hidden;
+line-height:0;
+}
+
+.waves svg{
+position:relative;
+display:block;
+width:calc(130% + 1.3px);
+height:120px;
+animation:waveMove 8s linear infinite;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+padding:120px 7%;
+background:#fff;
+color:#222;
+text-align:center;
+}
+
+.section h2{
+font-size:36px;
+color:var(--azul-marinho);
+margin-bottom:20px;
+}
+
+.grid{
+margin-top:60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+}
+
+.card{
+background:#f4faff;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card strong{
+color:var(--azul-marinho);
+font-size:18px;
+}
+
+/* ================= PARALLAX ================= */
+
+.parallax{
+height:400px;
+background:url('parallax.jpg') center/cover fixed;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-size:32px;
+font-weight:700;
+text-shadow:0 5px 15px rgba(0,0,0,.5);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:var(--azul-marinho);
+padding:80px 7%;
+color:#ddd;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+footer h3{
+color:var(--turquesa);
+margin-bottom:15px;
+}
+
+footer a{
+color:#ddd;
+text-decoration:none;
+display:block;
+margin-bottom:8px;
+}
+
+footer a:hover{
+color:#fff;
+}
+
+.copy{
+text-align:center;
+margin-top:40px;
+opacity:.7;
+}
+
+/* ================= ANIMAÇÕES ================= */
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes waveMove{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50px);}
+}
+
+/* ================= RESPONSIVO ================= */
+
+@media(max-width:900px){
+
+nav ul{
+display:none;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.hero h1{
+font-size:34px;
+}
+
+.parallax{
+background-attachment:scroll;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">
+<div class="logo">
+<img src="ChatGPT Image 12 de fev. de 2026, 20_31_23.png" alt="UP Experience Natal">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav>
+<ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="galeria.html">Experiências</a></li>
+<li><a href="rotas.html">passeios</a></li>
+<li><a href="carrinho.html">reserve!</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<h1>Você não compra um passeio.<br>Você vive uma <span>experiência inesquecível.</span></h1>
+<p>Turismo premium em Natal com conforto, emoção e conexão real.</p>
+<a href="#experiencias" class="btn">Quero viver isso</a>
+
+<div class="waves">
+<svg viewBox="0 0 500 150" preserveAspectRatio="none">
+<path d="M0.00,49.98 C150.00,150.00 349.20,-49.98 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke:none; fill:#ffffff;"></path>
+</svg>
+</div>
+
+</section>
+
+<section class="section" id="experiencias">
+<h2>Por que escolher a UP?</h2>
+
+<div class="grid">
+<div class="card"><strong>💙 Atendimento Humano</strong><p>Cuidado real do início ao fim.</p></div>
+<div class="card"><strong>🌊 Vivência Local</strong><p>Conheça o RN com quem vive aqui.</p></div>
+<div class="card"><strong>⭐ Segurança Premium</strong><p>Equipe preparada e veículos confortáveis.</p></div>
+<div class="card"><strong>📸 Experiências Memoráveis</strong><p>Momentos que viram histórias.</p></div>
+</div>
+</section>
+
+<section class="parallax">
+Viva o melhor do Rio Grande do Norte
+</section>
+
+<footer id="contato">
+<div class="footer-grid">
+
+<div>
+<h3>📍 Localização</h3>
+<p>Natal - RN, Brasil</p>
+</div>
+
+<div>
+<h3>📞 Contato</h3>
+<p>(84) 9963-8395</p>
+<p>contato@upexperiencenatal.com.br</p>
+</div>
+
+<div>
+<h3>📸 Redes Sociais</h3>
+<a href="#">Instagram</a>@upexperiencenatal
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 UP Experience Natal — Viva o RN com quem entende de experiência.
+</div>
+</footer>
+
+<script>
+window.addEventListener("scroll",function(){
+document.getElementById("header").classList.toggle("scrolled",window.scrollY>50)
+})
+
+function toggleMenu(){
+alert("Versão mobile menu pode ser expandida conforme necessidade.")
+}
+</script>
+
+</body>
+</html>
